@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedLife Premium Klinikasi & Dorixona — Zamonaviy Tibbiyot Markazi</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0a58ca;
+            --bright-blue: #0d6efd;
+            --cyan-accent: #00b4d8;
+            --soft-cyan: #e7f3ff;
+            --light-bg: #f4f9ff;
+            --dark-navy: #0b2545;
+            --text-muted: #5c6f87;
+            --pharmacy-teal: #008080;
+            --pharmacy-emerald: #0ca678;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-navy);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f6fc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9ec5fe;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--bright-blue);
+        }
+
+        /* Top Utility Bar */
+        .top-bar {
+            background: linear-gradient(90deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            color: #ffffff;
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        /* Navbar Styling */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 25px rgba(13, 110, 253, 0.08);
+            padding: 14px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.55rem;
+            color: var(--primary-blue) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--bright-blue), var(--cyan-accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 15px rgba(0, 180, 216, 0.35);
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark-navy) !important;
+            padding: 8px 14px !important;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            font-size: 0.94rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--bright-blue) !important;
+            background-color: var(--soft-cyan);
+        }
+
+        /* Buttons */
+        .btn-medical {
+            background: linear-gradient(135deg, var(--bright-blue), var(--primary-blue));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 24px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-medical:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(13, 110, 253, 0.35);
+            color: #fff;
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, var(--cyan-accent), #0096c7);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 11px 22px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 180, 216, 0.28);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyan:hover {
+            transform: translateY(-2px);
+            color: #fff;
+            box-shadow: 0 12px 24px rgba(0, 180, 216, 0.4);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: radial-gradient(circle at top right, #d8ecff 0%, #f4f9ff 48%, #ffffff 100%);
+            padding: 70px 0 85px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: var(--primary-blue);
+            border: 1px solid #cfe2ff;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 4vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.18;
+            color: var(--dark-navy);
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--bright-blue), var(--cyan-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 55px rgba(11, 37, 69, 0.16);
+            border: 6px solid #ffffff;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 470px;
+            object-fit: cover;
+        }
+
+        .floating-stat-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 14px 20px;
+            box-shadow: 0 15px 35px rgba(11, 37, 69, 0.14);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: floatAnim 4s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            bottom: 24px;
+            left: 20px;
+        }
+
+        .floating-card-2 {
+            top: 24px;
+            right: 20px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* Section Headings */
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .section-subtitle {
+            color: var(--cyan-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.45rem);
+            font-weight: 800;
+            color: var(--dark-navy);
+            margin-bottom: 16px;
+        }
+
+        /* Department Cards (12 Departments) */
+        .dept-card {
+            background: #ffffff;
+            border: 1px solid #e3efff;
+            border-radius: 22px;
+            padding: 26px 22px;
+            height: 100%;
+            transition: all 0.32s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .dept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bright-blue), var(--cyan-accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(13, 110, 253, 0.12);
+            border-color: #b6d4fe;
+        }
+
+        .dept-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dept-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: var(--soft-cyan);
+            color: var(--bright-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .dept-card:hover .dept-icon-box {
+            background: linear-gradient(135deg, var(--bright-blue), var(--cyan-accent));
+            color: #ffffff;
+            transform: rotate(-4deg) scale(1.06);
+        }
+
+        /* Doctors Section */
+        .doctor-card {
+            background: #ffffff;
+            border-radius: 22px;
+            border: 1px solid #e5f0ff;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 25px rgba(11, 37, 69, 0.04);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 45px rgba(13, 110, 253, 0.14);
+        }
+
+        .doctor-img-box {
+            position: relative;
+            height: 270px;
+            background: linear-gradient(180deg, #e7f3ff 0%, #cfe2ff 100%);
+            overflow: hidden;
+        }
+
+        .doctor-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.5s ease;
+        }
+
+        .doctor-card:hover .doctor-img-box img {
+            transform: scale(1.05);
+        }
+
+        .exp-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(11, 37, 69, 0.85);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .specialty-pill {
+            display: inline-block;
+            background: var(--soft-cyan);
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 5px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .filter-pill-btn {
+            border: 1px solid #cfe2ff;
+            background: #ffffff;
+            color: var(--dark-navy);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .filter-pill-btn:hover, .filter-pill-btn.active {
+            background: var(--bright-blue);
+            color: #ffffff;
+            border-color: var(--bright-blue);
+            box-shadow: 0 6px 16px rgba(13, 110, 253, 0.25);
+        }
+
+        /* Services & Clinics Cards */
+        .service-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid #e6f0ff;
+            box-shadow: 0 10px 30px rgba(11, 37, 69, 0.04);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .service-box:hover {
+            border-color: var(--cyan-accent);
+            transform: translateY(-5px);
+        }
+
+        /* Appointment Section */
+        .appointment-wrapper {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #0d47a1 55%, #0077b6 100%);
+            border-radius: 30px;
+            padding: 45px;
+            color: #ffffff;
+            box-shadow: 0 25px 60px rgba(11, 37, 69, 0.22);
+        }
+
+        .appointment-form-card {
+            background: #ffffff;
+            color: var(--dark-navy);
+            border-radius: 24px;
+            padding: 34px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            padding: 12px 15px;
+            border: 1.5px solid #dce8f8;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--bright-blue);
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+        }
+
+        /* Footer & Pharmacy Link Banner */
+        .pharmacy-cta-banner {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            border-radius: 24px;
+            padding: 32px 38px;
+            color: #ffffff;
+            margin-bottom: 50px;
+            box-shadow: 0 18px 40px rgba(0, 180, 216, 0.28);
+        }
+
+        .footer-section {
+            background: var(--dark-navy);
+            color: #cbd5e1;
+            padding: 70px 0 30px;
+        }
+
+        .footer-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #38bdf8;
+            transform: translateX(4px);
+        }
+
+        .pharmacy-footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #00b4d8, #0ca678);
+            color: #ffffff !important;
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(12, 166, 120, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pharmacy-footer-link:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(12, 166, 120, 0.48);
+        }
+
+        /* ================= PHARMACY PORTAL STYLES ================= */
+        #pharmacy-portal {
+            display: none;
+            background-color: #f3faf8;
+            min-height: 100vh;
+        }
+
+        .pharmacy-navbar {
+            background: linear-gradient(90deg, #064e3b 0%, #0d9488 100%);
+            color: #ffffff;
+            padding: 16px 0;
+            box-shadow: 0 6px 25px rgba(6, 78, 59, 0.18);
+        }
+
+        .pharmacy-hero {
+            background: linear-gradient(135deg, #e6fcf5 0%, #e7f5ff 100%);
+            padding: 55px 0;
+            border-bottom: 1px solid #c3fae8;
+        }
+
+        .medicine-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #d3f9d8;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(6, 78, 59, 0.05);
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(13, 148, 136, 0.14);
+            border-color: #20c997;
+        }
+
+        .medicine-img-wrap {
+            height: 200px;
+            background: #f8fffe;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .medicine-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .medicine-card:hover .medicine-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .rx-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        /* Floating Call Button */
+        .floating-call-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1040;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d6efd, #00b4d8);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.4);
+            text-decoration: none;
+            animation: pulseCall 2s infinite;
+        }
+
+        @keyframes pulseCall {
+            0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.6); }
+            70% { box-shadow: 0 0 0 16px rgba(13, 110, 253, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-image-wrapper img {
+                height: 320px;
+            }
+            .appointment-wrapper {
+                padding: 25px 18px;
+            }
+            .appointment-form-card {
+                padding: 22px 18px;
+            }
+            .floating-stat-card {
+                padding: 10px 14px;
+                font-size: 0.82rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ASOSIY SHIFOXONA VEB-SAYTI (HOSPITAL PORTAL)                       -->
+    <!-- ===================================================================== -->
+    <div id="hospital-portal">
+
+        <!-- Top Info Bar -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-4">
+                    <span><i class="bi bi-geo-alt-fill text-info me-1"></i> Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</span>
+                    <span><i class="bi bi-clock-fill text-info me-1"></i> Dushanba – Yakshanba: 24/7 Tezkor yordam</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="tel:+998712000000" class="text-white text-decoration-none fw-semibold">
+                        <i class="bi bi-telephone-fill text-info me-1"></i> +998 (71) 200-00-00
+                    </a>
+                    <span class="badge bg-info text-dark rounded-pill">Qisqa raqam: 1122</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Navigation Bar -->
+        <nav class="navbar navbar-expand-xl navbar-custom sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#bosh-sahifa">
+                    <div class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                    <div>
+                        MedLife <span class="text-info">Klinika</span>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#hospitalNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="hospitalNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
+                        <li class="nav-item"><a class="nav-link active" href="#bosh-sahifa">Bosh sahifa</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#biz-haqimizda">Biz haqimizda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#bolimlar">Bo‘limlar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#shifokorlar">Shifokorlar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#xizmatlar">Tibbiy xizmatlar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#klinikalar">Klinikalar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#aloqa">Aloqa</a></li>
+                    </ul>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button class="btn btn-outline-primary rounded-pill fw-semibold px-3 py-2" data-bs-toggle="modal" data-bs-target="#myAppointmentsModal">
+                            <i class="bi bi-calendar-check me-1"></i> Navbatlarim <span id="navBookingCount" class="badge bg-primary rounded-pill ms-1">0</span>
+                        </button>
+                        <a href="#qabulga-yozilish" class="btn btn-medical">
+                            <i class="bi bi-plus-circle me-1"></i> Qabulga yozilish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- BOSH SAHIFA (HERO SECTION) -->
+        <section id="bosh-sahifa" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="hero-badge">
+                            <i class="bi bi-shield-check text-primary fs-5"></i>
+                            O‘zbekistondagi №1 Ko‘p Tarmoqli Zamonaviy Klinika
+                        </div>
+                        <h1 class="hero-title">
+                            Sog‘lig‘ingiz — Bizning <span>Eng Oliy Maqsadimiz</span>
+                        </h1>
+                        <p class="lead text-secondary mb-4" style="line-height: 1.75;">
+                            MedLife Premium Klinikasida 12 ta asosiy tibbiy yo‘nalish, xalqaro toifadagi shifokorlar, eng so‘nggi avlod diagnostika uskunalari va 24/7 tezkor tibbiy yordam xizmatlari siz uchun muntazir.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mb-5">
+                            <a href="#qabulga-yozilish" class="btn btn-medical btn-lg px-4">
+                                <i class="bi bi-calendar2-plus me-2"></i> Qabulga yozilish
+                            </a>
+                            <a href="tel:+998712000000" class="btn btn-outline-primary btn-lg rounded-3 px-4 fw-semibold bg-white">
+                                <i class="bi bi-telephone-outbound me-2"></i> Qo‘ng‘iroq qilish
+                            </a>
+                        </div>
+
+                        <div class="row g-3 pt-2 border-top border-primary-subtle">
+                            <div class="col-4">
+                                <h3 class="fw-extrabold text-primary mb-0">45+</h3>
+                                <small class="text-muted fw-medium">Oliy toifali shifokorlar</small>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-extrabold text-primary mb-0">12</h3>
+                                <small class="text-muted fw-medium">Tibbiy bo‘limlar</small>
+                            </div>
+                            <div class="col-4">
+                                <h3 class="fw-extrabold text-primary mb-0">50 000+</h3>
+                                <small class="text-muted fw-medium">Mamnun bemorlar</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="hero-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80"
+                                 alt="MedLife Zamonaviy Shifoxona"
+                                 onerror="this.src='https://placehold.co/800x600/e7f3ff/0a58ca?text=MedLife+Premium+Klinikasi'">
+                            
+                            <div class="floating-stat-card floating-card-1">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width:46px;height:46px;">
+                                    <i class="bi bi-award-fill fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">ISO 9001 Sertifikat</div>
+                                    <small class="text-muted">Xalqaro tibbiy standart</small>
+                                </div>
+                            </div>
+
+                            <div class="floating-stat-card floating-card-2">
+                                <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width:46px;height:46px;">
+                                    <i class="bi bi-heart-pulse fs-5"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">24/7 Diagnostika</div>
+                                    <small class="text-muted">MRT, MSKT, UTT, Lab</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIZ HAQIMIZDA (ABOUT US) -->
+        <section id="biz-haqimizda" class="section-padding bg-white">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=600&q=80"
+                                     class="img-fluid rounded-4 shadow-sm w-100" style="height:260px;object-fit:cover;"
+                                     alt="Shifoxona binosi"
+                                     onerror="this.src='https://placehold.co/500x400/e7f3ff/0a58ca?text=Zamonaviy+Bino'">
+                            </div>
+                            <div class="col-6 mt-4">
+                                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80"
+                                     class="img-fluid rounded-4 shadow-sm w-100" style="height:260px;object-fit:cover;"
+                                     alt="Tibbiy jamoa"
+                                     onerror="this.src='https://placehold.co/500x400/d8ecff/0a58ca?text=Shifokorlar+Jamoasi'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <span class="section-subtitle">Biz haqimizda</span>
+                        <h2 class="section-title">15 yillik tajriba va zamonaviy tibbiyot texnologiyalari</h2>
+                        <p class="text-secondary mb-4" style="line-height: 1.75;">
+                            <strong>MedLife Premium Klinikasi</strong> — bu bemorlarga aniq tashxis qo‘yish, samarali davolash va reabilitatsiya xizmatlarini ko‘rsatuvchi ko‘p tarmoqli tibbiyot markazidir. Klinikamiz Germaniya, Janubiy Koreya va Yaponiyada ishlab chiqarilgan eng zamonaviy tibbiy apparatlar bilan jihozlangan.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start gap-3 p-3 rounded-4 bg-light">
+                                    <i class="bi bi-check-circle-fill text-primary fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Aniq diagnostika</h6>
+                                        <small class="text-muted">Yuqori aniqlikdagi laboratoriya va UTT tekshiruvlari</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start gap-3 p-3 rounded-4 bg-light">
+                                    <i class="bi bi-check-circle-fill text-primary fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Tajribali shifokorlar</h6>
+                                        <small class="text-muted">Yevropa va Osiyoda malaka oshirgan mutaxassislar</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start gap-3 p-3 rounded-4 bg-light">
+                                    <i class="bi bi-check-circle-fill text-primary fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Qulay statsionar</h6>
+                                        <small class="text-muted">Lyuks palatalar va 24 soatlik hamshira nazorati</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-start gap-3 p-3 rounded-4 bg-light">
+                                    <i class="bi bi-check-circle-fill text-primary fs-4"></i>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Navbatsiz qabul</h6>
+                                        <small class="text-muted">Onlayn ro‘yxatdan o‘tish va qulay vaqt tanlash</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#shifokorlar" class="btn btn-cyan">
+                            Mutaxassislar bilan tanishish <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12 TA TIBBIY BO'LIMLAR (DEPARTMENTS) -->
+        <section id="bolimlar" class="section-padding" style="background-color: var(--light-bg);">
+            <div class="container">
+                <div class="text-center max-w-700 mx-auto mb-5">
+                    <span class="section-subtitle">Tibbiy yo‘nalishlarimiz</span>
+                    <h2 class="section-title">12 ta ixtisoslashtirilgan tibbiy bo‘lim</h2>
+                    <p class="text-secondary">Har bir bo‘lim eng zamonaviy diagnostika va davolash uskunalari bilan ta’minlangan. Kerakli yo‘nalishni tanlab shifokorlarni ko‘ring.</p>
+                </div>
+
+                <div class="row g-4" id="departmentsGrid">
+                    <!-- JavaScript orqali barcha 12 ta bo'lim dinamik yuklanadi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SHIFOKORLAR BO'LIMI (DOCTORS WITH SEARCH & FILTER) -->
+        <section id="shifokorlar" class="section-padding bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle">Bizning jamoa</span>
+                    <h2 class="section-title">Malakali shifokorlarimiz</h2>
+                    <p class="text-secondary">Shifokor ismi yoki mutaxassisligi bo‘yicha qidiring va batafsil ma’lumot oling</p>
+                </div>
+
+                <!-- Search and Filter Controls -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4" style="background: var(--soft-cyan);">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-lg-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-0 rounded-start-3 ps-3">
+                                    <i class="bi bi-search text-primary"></i>
+                                </span>
+                                <input type="text" id="doctorSearchInput" class="form-control border-0 rounded-end-3" placeholder="Shifokor ismi yoki mutaxassislikni yozing...">
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <select id="doctorDeptSelect" class="form-select border-0">
+                                <option value="all">Barcha tibbiy yo‘nalishlar (12 ta)</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 text-lg-end">
+                            <button id="resetDoctorFilter" class="btn btn-white bg-white text-primary fw-semibold w-100 rounded-3 py-2">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i> Filtrni tozalash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Filter Pills -->
+                <div class="d-flex flex-wrap gap-2 justify-content-center mb-5" id="doctorFilterPills">
+                    <!-- Dinamik pill tugmalar -->
+                </div>
+
+                <!-- Doctors Grid -->
+                <div class="row g-4" id="doctorsGrid">
+                    <!-- JavaScript orqali shifokorlar kartochkalari yuklanadi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TIBBIY XIZMATLAR (MEDICAL SERVICES) -->
+        <section id="xizmatlar" class="section-padding" style="background-color: var(--light-bg);">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle">Diagnostika va muolajalar</span>
+                    <h2 class="section-title">Tibbiy xizmatlar va narxlar</h2>
+                    <p class="text-secondary">Shaffof narxlar, tezkor laboratoriya natijalari va yuqori aniqlikdagi tekshiruvlar</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="dept-icon-box mb-0"><i class="bi bi-activity"></i></div>
+                                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">Diagnostika</span>
+                            </div>
+                            <h5 class="fw-bold">To‘liq Kardiologik Tekshiruv (Check-Up)</h5>
+                            <p class="text-muted small">EKG, ExoKG (yurak UTT), Xolter monitoringi, qon tahlillari va kardiolog konsultatsiyasi.</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">350 000 so‘m</span>
+                                <a href="#qabulga-yozilish" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="preselectDepartment('Kardiologiya')">Yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="dept-icon-box mb-0"><i class="bi bi-ear"></i></div>
+                                <span class="badge bg-info-subtle text-info-emphasis px-3 py-2 rounded-pill">Surdologiya & LOR</span>
+                            </div>
+                            <h5 class="fw-bold">Kompyuter Audiometriyasi va Endoskopiya</h5>
+                            <p class="text-muted small">Eshitish qobiliyatini aniq o‘lchash, timpanometriya va LOR a’zolarining videoendoskopiyasi.</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">220 000 so‘m</span>
+                                <a href="#qabulga-yozilish" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="preselectDepartment('Surdologiya')">Yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="dept-icon-box mb-0"><i class="bi bi-emoji-smile"></i></div>
+                                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">Stomatologiya</span>
+                            </div>
+                            <h5 class="fw-bold">3D Tish Diagnostikasi va Og‘riqsiz Davolash</h5>
+                            <p class="text-muted small">Raqamli rentgen, kariesni lazerli davolash, implantatsiya va professional oqartirish.</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">180 000 so‘m</span>
+                                <a href="#qabulga-yozilish" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="preselectDepartment('Stomatologiya')">Yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="dept-icon-box mb-0"><i class="bi bi-eye"></i></div>
+                                <span class="badge bg-info-subtle text-info-emphasis px-3 py-2 rounded-pill">Oftalmologiya</span>
+                            </div>
+                            <h5 class="fw-bold">Ko‘z Tubi va Ko‘rish O‘tkirligi Diagnostikasi</h5>
+                            <p class="text-muted small">Kompyuter refraktometriyasi, ko‘z ichki bosimini o‘lchash va ko‘zoynak tanlash.</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">160 000 so‘m</span>
+                                <a href="#qabulga-yozilish" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="preselectDepartment('Oftalmologiya')">Yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="dept-icon-box mb-0"><i class="bi bi-cpu"></i></div>
+                                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">Nevrologiya</span>
+                            </div>
+                            <h5 class="fw-bold">EEG, ENMG va Bosh Miya Tomirlar Doppleri</h5>
+                            <p class="text-muted small">Asab tizimi faoliyatini chuqur tekshirish, bosh og‘rig‘i va uyqu buzilishlarini davolash.</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">280 000 so‘m</span>
+                                <a href="#qabulga-yozilish" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="preselectDepartment('Nevrologiya')">Yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-box">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="dept-icon-box mb-0"><i class="bi bi-droplet-half"></i></div>
+                                <span class="badge bg-info-subtle text-info-emphasis px-3 py-2 rounded-pill">Laboratoriya</span>
+                            </div>
+                            <h5 class="fw-bold">Ekspress Laboratoriya (300+ turdagi tahlillar)</h5>
+                            <p class="text-muted small">Gormonlar, bioximiya, umumiy qon tahlili va PZR testlari 2 soat ichida tayyor bo‘ladi.</p>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">90 000 so‘m dan</span>
+                                <a href="#qabulga-yozilish" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="preselectDepartment('Poliklinika')">Yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KLINIKALAR VA FILIALLAR (CLINICS & BRANCHES) -->
+        <section id="klinikalar" class="section-padding bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle">Filiallarimiz</span>
+                    <h2 class="section-title">Klinikalar va tibbiy markazlarimiz</h2>
+                    <p class="text-secondary">Sizga eng yaqin bo‘lgan MedLife filialini tanlang</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=700&q=80"
+                                 class="card-img-top" style="height:220px;object-fit:cover;" alt="Markaziy klinika"
+                                 onerror="this.src='https://placehold.co/600x400/e7f3ff/0a58ca?text=Markaziy+Klinika'">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary mb-2">Markaziy Bino • 24/7</span>
+                                <h5 class="fw-bold">MedLife Yunusobod Markazi</h5>
+                                <p class="text-muted small mb-3"><i class="bi bi-geo-alt text-primary me-1"></i> Amir Temur shoh ko‘chasi, 108-uy</p>
+                                <p class="small text-secondary">Barcha 12 ta bo‘lim, MRT/MSKT diagnostika, jarrohlik bloki va statsionar mavjud.</p>
+                                <a href="#qabulga-yozilish" class="btn btn-outline-primary w-100 rounded-3 fw-semibold">Shu filialga yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=700&q=80"
+                                 class="card-img-top" style="height:220px;object-fit:cover;" alt="Chilonzor filiali"
+                                 onerror="this.src='https://placehold.co/600x400/d8ecff/0a58ca?text=Chilonzor+Filiali'">
+                            <div class="card-body p-4">
+                                <span class="badge bg-info text-dark mb-2">Bolalar va Oila Markazi</span>
+                                <h5 class="fw-bold">MedLife Chilonzor Filiali</h5>
+                                <p class="text-muted small mb-3"><i class="bi bi-geo-alt text-primary me-1"></i> Bunyodkor shoh ko‘chasi, 42-uy</p>
+                                <p class="small text-secondary">Pediatriya, Surdologiya, LOR, Stomatologiya va Ginekologiya bo‘limlari faoliyat yuritadi.</p>
+                                <a href="#qabulga-yozilish" class="btn btn-outline-primary w-100 rounded-3 fw-semibold">Shu filialga yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                            <img src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=700&q=80"
+                                 class="card-img-top" style="height:220px;object-fit:cover;" alt="Mirzo Ulugbek filiali"
+                                 onerror="this.src='https://placehold.co/600x400/e7f3ff/0a58ca?text=Mirzo+Ulugbek+Filiali'">
+                            <div class="card-body p-4">
+                                <span class="badge bg-primary mb-2">Diagnostika & Reabilitatsiya</span>
+                                <h5 class="fw-bold">MedLife Mirzo Ulug‘bek Filiali</h5>
+                                <p class="text-muted small mb-3"><i class="bi bi-geo-alt text-primary me-1"></i> Buyuk Ipak Yo‘li ko‘chasi, 154-uy</p>
+                                <p class="small text-secondary">Kardiologiya, Nevrologiya, Travmatologiya, Urologiya va fizioterapiya markazi.</p>
+                                <a href="#qabulga-yozilish" class="btn btn-outline-primary w-100 rounded-3 fw-semibold">Shu filialga yozilish</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QABULGA YOZILISH (APPOINTMENT BOOKING SECTION) -->
+        <section id="qabulga-yozilish" class="section-padding" style="background-color: var(--light-bg);">
+            <div class="container">
+                <div class="appointment-wrapper">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-5">
+                            <span class="badge bg-info text-dark px-3 py-2 rounded-pill mb-3 fw-bold">Onlayn Qabul</span>
+                            <h2 class="fw-extrabold mb-3">Shifokor qabuliga navbatsiz yoziling</h2>
+                            <p class="opacity-75 mb-4" style="line-height: 1.7;">
+                                Formani to‘ldiring, kerakli tibbiy yo‘nalish va shifokorni tanlang. Sizga darhol elektron navbat taloni taqdim etiladi.
+                            </p>
+
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="bg-white bg-opacity-10 p-3 rounded-4">
+                                    <i class="bi bi-telephone-fill fs-4 text-info"></i>
+                                </div>
+                                <div>
+                                    <small class="opacity-75 d-block">Tezkor call-markaz:</small>
+                                    <a href="tel:+998712000000" class="text-white fw-bold fs-5 text-decoration-none">+998 (71) 200-00-00</a>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-white bg-opacity-10 p-3 rounded-4">
+                                    <i class="bi bi-clock-history fs-4 text-info"></i>
+                                </div>
+                                <div>
+                                    <small class="opacity-75 d-block">Ish tartibi:</small>
+                                    <span class="fw-bold">Har kuni 08:00 dan 22:00 gacha</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7">
+                            <div class="appointment-form-card">
+                                <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-calendar2-check me-2"></i>Qabulga yozilish formasi</h4>
+                                <form id="appointmentForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Ism va familiyangiz *</label>
+                                            <input type="text" id="patientName" class="form-control" placeholder="Masalan: Azizbek Karimov" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Telefon raqamingiz *</label>
+                                            <input type="tel" id="patientPhone" class="form-control" placeholder="+998 90 123 45 67" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Tibbiy yo‘nalish *</label>
+                                            <select id="bookingDepartment" class="form-select" required>
+                                                <option value="">Yo‘nalishni tanlang...</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Kerakli shifokor *</label>
+                                            <select id="bookingDoctor" class="form-select" required>
+                                                <option value="">Avval yo‘nalishni tanlang yoki shifokorni...</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Qabul sanasi *</label>
+                                            <input type="date" id="bookingDate" class="form-control" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Qabul vaqti *</label>
+                                            <select id="bookingTime" class="form-select" required>
+                                                <option value="">Vaqtni tanlang...</option>
+                                                <option value="09:00">09:00 - 09:30</option>
+                                                <option value="10:00">10:00 - 10:30</option>
+                                                <option value="11:30">11:30 - 12:00</option>
+                                                <option value="14:00">14:00 - 14:30</option>
+                                                <option value="15:30">15:30 - 16:00</option>
+                                                <option value="17:00">17:00 - 17:30</option>
+                                                <option value="19:00">19:00 - 19:30</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 mt-4">
+                                            <button type="submit" class="btn btn-medical w-100 py-3 fs-6">
+                                                <i class="bi bi-check2-circle me-2"></i> Qabulni tasdiqlash
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALOQA BO'LIMI (CONTACT) -->
+        <section id="aloqa" class="section-padding bg-white">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle">Bog‘lanish</span>
+                    <h2 class="section-title">Biz bilan aloqa</h2>
+                    <p class="text-secondary">Savollaringiz bormi? Bizga qo‘ng‘iroq qiling yoki xabar qoldiring</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="p-4 rounded-4 h-100" style="background: var(--soft-cyan);">
+                            <h5 class="fw-bold mb-4">Aloqa ma’lumotlari</h5>
+                            
+                            <div class="d-flex gap-3 mb-4">
+                                <div class="brand-icon flex-shrink-0"><i class="bi bi-geo-alt-fill"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Asosiy manzil</h6>
+                                    <p class="text-secondary small mb-0">Toshkent shahri, Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-4">
+                                <div class="brand-icon flex-shrink-0"><i class="bi bi-telephone-fill"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Telefon raqamlar</h6>
+                                    <p class="text-secondary small mb-0">
+                                        <a href="tel:+998712000000" class="text-decoration-none fw-bold text-primary">+998 (71) 200-00-00</a><br>
+                                        <a href="tel:+998901000000" class="text-decoration-none text-secondary">+998 (90) 100-00-00 (24/7)</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-4">
+                                <div class="brand-icon flex-shrink-0"><i class="bi bi-envelope-fill"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Elektron pochta</h6>
+                                    <p class="text-secondary small mb-0">info@medlifeklinika.uz</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3">
+                                <div class="brand-icon flex-shrink-0"><i class="bi bi-clock-fill"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Ish vaqti</h6>
+                                    <p class="text-secondary small mb-0">Poliklinika: 08:00 – 22:00<br>Tezkor yordam va statsionar: 24/7</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <h5 class="fw-bold mb-3">Xabar yuborish</h5>
+                            <form id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Ismingiz</label>
+                                        <input type="text" id="contactName" class="form-control" placeholder="Ismingizni kiriting" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Telefon raqamingiz</label>
+                                        <input type="tel" id="contactPhone" class="form-control" placeholder="+998 __ ___ __ __" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Xabar matni</label>
+                                        <textarea id="contactMessage" class="form-control" rows="4" placeholder="Savolingiz yoki murojaatingizni yozing..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-medical px-4">
+                                            <i class="bi bi-send-fill me-2"></i> Xabarni yuborish
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER & DORIXONA HAVOLASI (PHARMACY LINK AT BOTTOM) -->
+        <footer class="footer-section">
+            <div class="container">
+                <!-- Dorixonaga o'tish uchun maxsus banner -->
+                <div class="pharmacy-cta-banner d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+                    <div>
+                        <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill mb-2">24/7 Onlayn Dorixona</span>
+                        <h3 class="fw-extrabold mb-1">Shifokor yozgan dorilarni izlayapsizmi?</h3>
+                        <p class="mb-0 opacity-90">MedLife Dorixona saytiga o‘ting — barcha sertifikatlangan dori vositalari, vitaminlar va uyingizgacha tezkor yetkazib berish!</p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a href="#dorixona" onclick="switchToPharmacy(event)" class="btn btn-light btn-lg fw-bold text-primary px-4 py-3 rounded-4 shadow">
+                            <i class="bi bi-capsule-pill me-2 text-success"></i> MedLife Dorixonaga o‘tish <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                    <div class="col-lg-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                            <h4 class="text-white fw-bold mb-0">MedLife Klinika</h4>
+                        </div>
+                        <p class="small text-secondary" style="line-height: 1.7;">
+                            Zamonaviy tibbiy diagnostika, 12 ta ixtisoslashtirilgan bo‘lim va professional shifokorlar jamoasi. Siz va oilangiz salomatligi ishonchli qo‘llarda.
+                        </p>
+                        <!-- Pastki qismdagi to'g'ridan-to'g'ri Dorixona linki -->
+                        <div class="mt-3">
+                            <a href="#dorixona" onclick="switchToPharmacy(event)" class="pharmacy-footer-link">
+                                <i class="bi bi-capsule fs-5"></i>
+                                <span>MedLife Dorixona Sayti (Barcha dorilar)</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-6">
+                        <h6 class="text-white fw-bold mb-3">Sayt bo‘limlari</h6>
+                        <ul class="list-unstyled small">
+                            <li><a href="#bosh-sahifa" class="footer-link">Bosh sahifa</a></li>
+                            <li><a href="#biz-haqimizda" class="footer-link">Biz haqimizda</a></li>
+                            <li><a href="#shifokorlar" class="footer-link">Shifokorlar</a></li>
+                            <li><a href="#xizmatlar" class="footer-link">Tibbiy xizmatlar</a></li>
+                            <li><a href="#klinikalar" class="footer-link">Klinikalar</a></li>
+                            <li><a href="#qabulga-yozilish" class="footer-link">Qabulga yozilish</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-6">
+                        <h6 class="text-white fw-bold mb-3">Tibbiy yo‘nalishlar</h6>
+                        <ul class="list-unstyled small">
+                            <li><a href="#shifokorlar" onclick="filterDoctorsByDept('Surdologiya')" class="footer-link">Surdologiya</a></li>
+                            <li><a href="#shifokorlar" onclick="filterDoctorsByDept('Stomatologiya')" class="footer-link">Stomatologiya</a></li>
+                            <li><a href="#shifokorlar" onclick="filterDoctorsByDept('Kardiologiya')" class="footer-link">Kardiologiya</a></li>
+                            <li><a href="#shifokorlar" onclick="filterDoctorsByDept('Nevrologiya')" class="footer-link">Nevrologiya</a></li>
+                            <li><a href="#shifokorlar" onclick="filterDoctorsByDept('Pediatriya')" class="footer-link">Pediatriya</a></li>
+                            <li><a href="#shifokorlar" onclick="filterDoctorsByDept('LOR')" class="footer-link">LOR, Oftalmologiya, Urologiya</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3">
+                        <h6 class="text-white fw-bold mb-3">Tezkor aloqa</h6>
+                        <p class="small mb-2"><i class="bi bi-telephone text-info me-2"></i> +998 (71) 200-00-00</p>
+                        <p class="small mb-2"><i class="bi bi-geo-alt text-info me-2"></i> Toshkent, Amir Temur 108</p>
+                        <p class="small mb-3"><i class="bi bi-envelope text-info me-2"></i> info@medlifeklinika.uz</p>
+                        <a href="#dorixona" onclick="switchToPharmacy(event)" class="text-info fw-bold text-decoration-none">
+                            <i class="bi bi-capsule-pill me-1"></i> Onlayn Dorixona →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-secondary">
+                    <p class="mb-2 mb-md-0">© 2025 MedLife Premium Klinikasi. Barcha huquqlar himoyalangan.</p>
+                    <div>
+                        <a href="#dorixona" onclick="switchToPharmacy(event)" class="text-info fw-semibold text-decoration-none me-3">
+                            <i class="bi bi-capsule me-1"></i> Dorixona veb-sayti
+                        </a>
+                        <a href="#bosh-sahifa" class="text-secondary text-decoration-none">Yuqoriga ↑</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. INTEGRATSIYALASHGAN DORIXONA VEB-SAYTI (PHARMACY PORTAL)            -->
+    <!-- ===================================================================== -->
+    <div id="pharmacy-portal">
+        <!-- Pharmacy Header -->
+        <nav class="pharmacy-navbar sticky-top">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <button onclick="switchToHospital()" class="btn btn-light btn-sm fw-bold text-success rounded-pill px-3 py-2">
+                        <i class="bi bi-arrow-left me-1"></i> Shifoxonaga qaytish
+                    </button>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-white text-success rounded-3 d-flex align-items-center justify-content-center" style="width:38px;height:38px;">
+                            <i class="bi bi-capsule-pill fs-5"></i>
+                        </div>
+                        <span class="fw-extrabold fs-4 text-white">MedLife <span class="text-warning">Dorixona</span></span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="tel:+998712000000" class="text-white text-decoration-none d-none d-md-inline fw-semibold">
+                        <i class="bi bi-telephone-fill me-1"></i> +998 (71) 200-00-00
+                    </a>
+                    <button class="btn btn-warning fw-bold rounded-pill px-4 py-2 position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                        <i class="bi bi-cart3 me-1"></i> Savatcha
+                        <span id="cartBadgeCount" class="badge bg-danger rounded-pill ms-1">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Pharmacy Hero -->
+        <section class="pharmacy-hero">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill mb-3 fw-bold">
+                            <i class="bi bi-patch-check-fill me-1"></i> 100% Sertifikatlangan Dori Vositalari
+                        </span>
+                        <h1 class="fw-extrabold display-5 mb-3" style="color: #064e3b;">
+                            MedLife Onlayn Dorixona — Barcha Dorilar Bir Joyda
+                        </h1>
+                        <p class="lead text-secondary mb-4">
+                            Klinikamiz shifokorlari tavsiya etgan barcha dori vositalari, antibiotiklar, yurak dorilari, vitaminlar va bolalar preparatlarini onlayn buyurtma qiling. 45 daqiqada uyingizga yetkazamiz!
+                        </p>
+                        <div class="row g-2">
+                            <div class="col-md-7">
+                                <div class="input-group input-group-lg shadow-sm">
+                                    <span class="input-group-text bg-white border-0"><i class="bi bi-search text-success"></i></span>
+                                    <input type="text" id="medicineSearchInput" class="form-control border-0" placeholder="Dori nomi yoki kasallikni yozing...">
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <select id="medicineCategorySelect" class="form-select form-select-lg border-0 shadow-sm">
+                                    <option value="all">Barcha dorilar kategoriyasi</option>
+                                    <option value="Og‘riq qoldiruvchi">Og‘riq qoldiruvchi va isitma</option>
+                                    <option value="Yurak-qon tomir">Yurak-qon tomir dorilari</option>
+                                    <option value="Antibiotiklar">Antibiotiklar</option>
+                                    <option value="Vitaminlar">Vitaminlar va immunitet</option>
+                                    <option value="LOR va Ko‘z">LOR, Surdologiya va Ko‘z tomchilari</option>
+                                    <option value="Nevrologiya">Asab tizimi (Nevrologiya)</option>
+                                    <option value="Bolalar uchun">Pediatriya (Bolalar uchun)</option>
+                                    <option value="Dermatologiya">Dermatologiya va Travmatologiya</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 text-center">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
+                             class="img-fluid rounded-4 shadow-lg border border-4 border-white"
+                             style="max-height: 310px; width: 100%; object-fit: cover;"
+                             alt="MedLife Dorixona"
+                             onerror="this.src='https://placehold.co/600x400/e6fcf5/064e3b?text=MedLife+Dorixona'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pharmacy Catalog -->
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                    <h3 class="fw-bold mb-0" style="color: #064e3b;">Mavjud dori vositalari (<span id="medicineCountLabel">0</span> ta)</h3>
+                    <div class="d-flex flex-wrap gap-2" id="pharmacyCategoryPills">
+                        <!-- Dinamik kategoriya tugmalari -->
+                    </div>
+                </div>
+
+                <div class="row g-4" id="medicinesGrid">
+                    <!-- JavaScript orqali barcha dorilar yuklanadi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pharmacy Footer -->
+        <footer class="py-4 text-white text-center" style="background: #064e3b;">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="mb-0 small">© 2025 MedLife Dorixona — MedLife Premium Klinikasi rasmiy dorixona tarmog‘i.</p>
+                <button onclick="switchToHospital()" class="btn btn-outline-light btn-sm rounded-pill px-4">
+                    <i class="bi bi-hospital me-1"></i> Shifoxona asosiy saytiga qaytish
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS & OFFCANVAS (SHIFOKOR PROFILI, NAVBAT TALONI, SAVATCHA)         -->
+    <!-- ===================================================================== -->
+
+    <!-- Shifokor Batafsil Ma'lumot Modal -->
+    <div class="modal fade" id="doctorDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header border-0 bg-primary text-white p-4">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-person-badge me-2"></i>Shifokor haqida batafsil ma’lumot</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4" id="doctorDetailBody">
+                    <!-- Dinamik to'ldiriladi -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Qabul Tasdiqlash Taloni Modal -->
+    <div class="modal fade" id="bookingSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-body p-4 text-center">
+                    <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:72px;height:72px;">
+                        <i class="bi bi-check-lg display-5"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Qabulga muvaffaqiyatli yozildingiz!</h4>
+                    <p class="text-muted small">Sizning elektron navbat taloningiz shakllantirildi. Klinika registraturasiga ushbu raqamni ko‘rsating.</p>
+                    
+                    <div class="p-3 rounded-4 text-start my-3" style="background: var(--soft-cyan); border: 1px dashed var(--bright-blue);" id="bookingReceiptDetails">
+                        <!-- Dinamik talon -->
+                    </div>
+
+                    <button type="button" class="btn btn-medical w-100" data-bs-dismiss="modal">Tushunarli</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mening Navbatlarim Modal -->
+    <div class="modal fade" id="myAppointmentsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-calendar2-week me-2"></i>Mening qabul navbatlarim</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4" id="myAppointmentsList">
+                    <!-- Dinamik ro'yxat -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dori Batafsil Ma'lumot Modal -->
+    <div class="modal fade" id="medicineDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-capsule me-2"></i>Dori haqida ma’lumot</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4" id="medicineDetailBody">
+                    <!-- Dinamik -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dorixona Savatcha Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header bg-success text-white">
+            <h5 class="offcanvas-title fw-bold"><i class="bi bi-cart-check me-2"></i>Dorixona savatchasi</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto">
+                <!-- Savatchadagi dorilar -->
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Jami summa:</span>
+                    <span class="text-success" id="cartTotalSum">0 so‘m</span>
+                </div>
+                <form id="pharmacyOrderForm">
+                    <input type="text" id="orderCustomerName" class="form-control mb-2" placeholder="Ism va familiyangiz" required>
+                    <input type="tel" id="orderCustomerPhone" class="form-control mb-2" placeholder="Telefon (+998 90 123 45 67)" required>
+                    <input type="text" id="orderCustomerAddress" class="form-control mb-3" placeholder="Yetkazib berish manzili" required>
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold rounded-3">
+                        <i class="bi bi-bag-check me-1"></i> Buyurtmani rasmiylashtirish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index: 1090;">
+        <div id="liveToast" class="toast align-items-center text-white bg-primary border-0 rounded-3 shadow" role="alert">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="toastMessage">Xabar</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Quick Call Button -->
+    <a href="tel:+998712000000" class="floating-call-btn" title="Tezkor qo‘ng‘iroq: +998 71 200-00-00">
+        <i class="bi bi-telephone-fill"></i>
+    </a>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC (APP.JS)                                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. 12 TA TIBBIY BO'LIMLAR MA'LUMOTLARI
+        const departmentsData = [
+            { id: 'Surdologiya', name: 'Surdologiya', icon: 'bi-ear', desc: 'Eshitish pasayishi, quloq shovqini, audiometriya va zamonaviy eshitish apparatlarini tanlash.' },
+            { id: 'Stomatologiya', name: 'Stomatologiya', icon: 'bi-emoji-smile', desc: 'Tishlarni og‘riqsiz davolash, implantatsiya, breketlar, protezlash va estetik stomatologiya.' },
+            { id: 'Poliklinika', name: 'Poliklinika', icon: 'bi-hospital', desc: 'Umumiy terapevtik ko‘rik, profilaktik Check-Up, emlash va kunduzgi statsionar xizmatlari.' },
+            { id: 'Kardiologiya', name: 'Kardiologiya', icon: 'bi-heart-pulse', desc: 'Yurak-qon tomir kasalliklari, gipertoniya, aritmiya diagnostikasi, EKG va ExoKG tekshiruvi.' },
+            { id: 'Nevrologiya', name: 'Nevrologiya', icon: 'bi-cpu', desc: 'Asab tizimi kasalliklari, osteoxondroz, migren, uyqusizlik va insultdan keyingi reabilitatsiya.' },
+            { id: 'Pediatriya', name: 'Pediatriya', icon: 'bi-balloon-heart', desc: 'Yangi tug‘ilgan chaqaloqlar va bolalar salomatligi nazorati, bolalar infeksiyalarini davolash.' },
+            { id: 'Oftalmologiya', name: 'Oftalmologiya', icon: 'bi-eye', desc: 'Ko‘z kasalliklarini kompyuter diagnostikasi, katarakta, glaukoma va ko‘rishni tiklash.' },
+            { id: 'LOR', name: 'LOR (Quloq, burun, tomoq)', icon: 'bi-soundwave', desc: 'Gaymorit, tonzillit, otit va burun to‘sig‘i kasalliklarini endoskopik usulda davolash.' },
+            { id: 'Urologiya', name: 'Urologiya', icon: 'bi-shield-plus', desc: 'Buyrak, siydik yo‘llari va erkaklar reproduktiv salomatligi kasalliklarini zamonaviy davolash.' },
+            { id: 'Ginekologiya', name: 'Ginekologiya', icon: 'bi-gender-female', desc: 'Ayollar salomatligi, homiladorlikni olib borish, UTT skrining va endokrin ginekologiya.' },
+            { id: 'Dermatologiya', name: 'Dermatologiya', icon: 'bi-stars', desc: 'Teri kasalliklari, allergik dermatit, akne, psoriaz va zamonaviy dermatoskopiya.' },
+            { id: 'Travmatologiya', name: 'Travmatologiya', icon: 'bi-bandaid', desc: 'Suyak sinishlari, bo‘g‘im og‘riqlari, sport jarohatlari va ortopedik reabilitatsiya.' }
+        ];
+
+        // 2. SHIFOKORLAR MA'LUMOTLARI (BARCHA 12 YO'NALISH UCHUN)
+        const doctorsData = [
+            {
+                id: 1,
+                name: 'Dr. Sardorbek Rahimov',
+                specialty: 'Surdologiya',
+                title: 'Oliy toifali surdolog-audiolog',
+                experience: '14 yil tajriba',
+                hours: 'Du – Sha: 09:00 – 17:00',
+                photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80',
+                education: 'Toshkent Tibbiyot Akademiyasi, Germaniya (Myunxen) surdologiya markazi malaka oshirish kursi.',
+                bio: 'Bolalar va kattalarda eshitish qobiliyati buzilishlarini erta aniqlash, kompyuter audiometriyasi hamda raqamli eshitish moslamalarini sozlash bo‘yicha yetakchi mutaxassis.',
+                rating: '4.9 (142 sharh)'
+            },
+            {
+                id: 2,
+                name: 'Dr. Malika Karimova',
+                specialty: 'Stomatologiya',
+                title: 'Stomatolog-terapevt va implantolog',
+                experience: '11 yil tajriba',
+                hours: 'Du – Ju: 09:00 – 18:00',
+                photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80',
+                education: 'Toshkent Davlat Stomatologiya Instituti, Janubiy Koreya Osstem Implant akademiyasi.',
+                bio: 'Zamonaviy mikroskop ostida tish kanallarini davolash, og‘riqsiz implantatsiya va estetik vinirlar o‘rnatish bo‘yicha 3000 dan ortiq muvaffaqiyatli amaliyot o‘tkazgan.',
+                rating: '5.0 (198 sharh)'
+            },
+            {
+                id: 3,
+                name: 'Dr. Jamshid Toshmatov',
+                specialty: 'Kardiologiya',
+                title: 'Tibbiyot fanlari nomzodi, Kardiolog',
+                experience: '18 yil tajriba',
+                hours: 'Du – Sha: 08:30 – 16:30',
+                photo: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80',
+                education: 'Respublika Ixtisoslashtirilgan Kardiologiya Markazi ordinaturasi.',
+                bio: 'Yurak ishemik kasalligi, arterial gipertoniya, yurak yetishmovchiligi va aritmiyalarni zamonaviy protokollar asosida davolaydi.',
+                rating: '4.9 (215 sharh)'
+            },
+            {
+                id: 4,
+                name: 'Dr. Nilufar Abdullayeva',
+                specialty: 'Nevrologiya',
+                title: 'Oliy toifali nevrolog-vertebrolog',
+                experience: '13 yil tajriba',
+                hours: 'Se – Yak: 10:00 – 18:00',
+                photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80',
+                education: 'Toshkent Pediatriya Tibbiyot Instituti, Rossiya Nevrologiya ilmiy markazi.',
+                bio: 'Surunkali bosh og‘riqlari, umurtqa pog‘onasi churralari, vegetativ distoniya va nevrozlarni kompleks davolash mutaxassisi.',
+                rating: '4.8 (164 sharh)'
+            },
+            {
+                id: 5,
+                name: 'Dr. Dilnoza Yusupova',
+                specialty: 'Pediatriya',
+                title: 'Oliy toifali pediatr-neonatolog',
+                experience: '15 yil tajriba',
+                hours: 'Du – Sha: 09:00 – 17:00',
+                photo: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=600&q=80',
+                education: 'Toshkent Pediatriya Tibbiyot Instituti.',
+                bio: 'Chaqaloqlar parvarishi, immunitetni mustahkamlash, bolalar allergiyasi va nafas yo‘llari kasalliklarini davolashda katta tajribaga ega.',
+                rating: '5.0 (240 sharh)'
+            },
+            {
+                id: 6,
+                name: 'Dr. Otabek Ismoilov',
+                specialty: 'Oftalmologiya',
+                title: 'Oftalmolog-mikrojarroh',
+                experience: '12 yil tajriba',
+                hours: 'Du – Ju: 09:00 – 17:30',
+                photo: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80',
+                education: 'Hindiston (LV Prasad Eye Institute) va Toshkent Tibbiyot Akademiyasi.',
+                bio: 'Ko‘z tubi kasalliklari, miopiya, astigmatizm va glaukomani zamonaviy lazer va kompyuter uskunalari yordamida diagnostika qiladi.',
+                rating: '4.9 (130 sharh)'
+            },
+            {
+                id: 7,
+                name: 'Dr. Bekzod Qodirov',
+                specialty: 'LOR',
+                title: 'Endoskopik LOR shifokori',
+                experience: '10 yil tajriba',
+                hours: 'Du – Sha: 09:30 – 18:00',
+                photo: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=600&q=80',
+                education: 'Samarqand Davlat Tibbiyot Universiteti, Turkiya Acibadem klinikasi stajirovkasi.',
+                bio: 'Surunkali gaymorit, adenoidlar, tonzillit va burun nafas olish buzilishlarini og‘riqsiz endoskopik usulda davolaydi.',
+                rating: '4.9 (176 sharh)'
+            },
+            {
+                id: 8,
+                name: 'Dr. Rustam Alimov',
+                specialty: 'Urologiya',
+                title: 'Urolog-androlog, Oliy toifa',
+                experience: '16 yil tajriba',
+                hours: 'Du – Ju: 08:30 – 16:00',
+                photo: 'https://images.unsplash.com/photo-1618498082410-b4aa22193b38?auto=format&fit=crop&w=600&q=80',
+                education: 'Respublika Urologiya Markazi.',
+                bio: 'Buyrak-tosh kasalligi, prostatit va siydik chiqarish tizimi infeksiyalarini minimal invaziv usullarda davolaydi.',
+                rating: '4.8 (119 sharh)'
+            },
+            {
+                id: 9,
+                name: 'Dr. Shahnoza Mirzayeva',
+                specialty: 'Ginekologiya',
+                title: 'Akusher-ginekolog, Reproduktolog',
+                experience: '14 yil tajriba',
+                hours: 'Du – Sha: 09:00 – 17:00',
+                photo: 'https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?auto=format&fit=crop&w=600&q=80',
+                education: 'Toshkent Tibbiyot Akademiyasi.',
+                bio: 'Homiladorlikni rejalashtirish va olib borish, gormonal buzilishlarni korreksiya qilish hamda kolposkopiya mutaxassisi.',
+                rating: '5.0 (210 sharh)'
+            },
+            {
+                id: 10,
+                name: 'Dr. Kamola Tursunova',
+                specialty: 'Dermatologiya',
+                title: 'Dermatovenerolog-kosmetolog',
+                experience: '9 yil tajriba',
+                hours: 'Se – Sha: 10:00 – 18:00',
+                photo: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=600&q=80',
+                education: 'Respublika Dermatologiya va Venerologiya Ilmiy Markazi.',
+                bio: 'Akne, ekzema, psoriaz, allergik toshmalar va teri xollarini raqamli dermatoskopiya orqali tekshiradi va davolaydi.',
+                rating: '4.9 (154 sharh)'
+            },
+            {
+                id: 11,
+                name: 'Dr. Jahongir Ergashev',
+                specialty: 'Travmatologiya',
+                title: 'Travmatolog-ortoped',
+                experience: '17 yil tajriba',
+                hours: 'Du – Sha: 08:00 – 16:00',
+                photo: 'https://images.unsplash.com/photo-1637059824899-a441006a6875?auto=format&fit=crop&w=600&q=80',
+                education: 'Respublika Travmatologiya va Ortopediya Ilmiy Markazi.',
+                bio: 'Bo‘g‘im artrozlari, sport jarohatlari, suyak sinishlari va umurtqa pog‘onasi ortopedik kasalliklarini davolaydi.',
+                rating: '4.9 (138 sharh)'
+            },
+            {
+                id: 12,
+                name: 'Dr. Gulnora Xolmatova',
+                specialty: 'Poliklinika',
+                title: 'Bosh terapevt, Oilaviy shifokor',
+                experience: '20 yil tajriba',
+                hours: 'Du – Sha: 08:00 – 17:00',
+                photo: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80',
+                education: 'Toshkent Tibbiyot Akademiyasi.',
+                bio: 'Umumiy diagnostika, ichki a’zolar kasalliklari, profilaktik ko‘riklar va individual davolash rejalarini tuzish bo‘yicha yetakchi terapevt.',
+                rating: '5.0 (265 sharh)'
+            }
+        ];
+
+        // 3. DORIXONA MAHSULOTLARI MA'LUMOTLARI (BARCHA DORILAR)
+        const medicinesData = [
+            {
+                id: 101,
+                name: 'Nurofen Ekspress Forte 400 mg',
+                category: 'Og‘riq qoldiruvchi',
+                price: 38000,
+                rx: false,
+                manufacturer: 'Reckitt Benckiser (Buyuk Britaniya)',
+                ingredient: 'Ibuprofen 400 mg',
+                usage: 'Bosh og‘rig‘i, tish og‘rig‘i, mushak va bo‘g‘im og‘riqlari hamda yuqori haroratni tez tushirish uchun kuniga 1-2 kapsuladan.',
+                photo: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 102,
+                name: 'KardioMagnil 75 mg №100',
+                category: 'Yurak-qon tomir',
+                price: 54000,
+                rx: false,
+                manufacturer: 'Takeda (Germaniya)',
+                ingredient: 'Atsetilsalitsil kislotasi + Magniy gidroksid',
+                usage: 'Trombozlarning oldini olish va yurak-qon tomir tizimini himoya qilish uchun kuniga 1 tabletkadan kechqurun.',
+                photo: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 103,
+                name: 'Augmentin 875/125 mg №14',
+                category: 'Antibiotiklar',
+                price: 89000,
+                rx: true,
+                manufacturer: 'GlaxoSmithKline (Buyuk Britaniya)',
+                ingredient: 'Amoksitsillin + Klavulan kislotasi',
+                usage: 'LOR, nafas yo‘llari va bakterial infeksiyalarda shifokor ko‘rsatmasi bilan kuniga 2 mahal ovqatdan oldin.',
+                photo: 'https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 104,
+                name: 'Supradin Vitamin-Mineral Kompleks №30',
+                category: 'Vitaminlar',
+                price: 115000,
+                rx: false,
+                manufacturer: 'Bayer (Shveytsariya)',
+                ingredient: '12 ta vitamin va 8 ta mineral (C, D3, B guruhi, Rux)',
+                usage: 'Immunitetni oshirish, charchoqni bartaraf etish va organizmni tiklash uchun kuniga 1 tabletkadan.',
+                photo: 'https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 105,
+                name: 'Otipaks Quloq Tomchilari 15 ml',
+                category: 'LOR va Ko‘z',
+                price: 46000,
+                rx: false,
+                manufacturer: 'Biocodex (Fransiya)',
+                ingredient: 'Fenazon + Lidokain',
+                usage: 'O‘tkir otit va quloq og‘rig‘ini tez qoldirish uchun quloqqa 3-4 tomchidan kuniga 2-3 marta tomiziladi.',
+                photo: 'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 106,
+                name: 'Sisteyn Ultra Ko‘z Tomchilari 15 ml',
+                category: 'LOR va Ko‘z',
+                price: 78000,
+                rx: false,
+                manufacturer: 'Alcon (AQSh)',
+                ingredient: 'Polietilenglikol 400 + Propilenglikol',
+                usage: 'Ko‘z qurishi, kompyuterda uzoq ishlash natijasidagi charchoq va qizarishni bartaraf etish uchun.',
+                photo: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 107,
+                name: 'Magne B6 Forte №40',
+                category: 'Nevrologiya',
+                price: 96000,
+                rx: false,
+                manufacturer: 'Sanofi (Fransiya)',
+                ingredient: 'Magniy sitrat + Piridoksin (B6)',
+                usage: 'Asabiylik, uyqu buzilishi, stress va mushak tortishishlarini kamaytirish uchun kuniga 2-3 tabletkadan.',
+                photo: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 108,
+                name: 'Panadol Bolalar Suspenziyasi 100 ml',
+                category: 'Bolalar uchun',
+                price: 34000,
+                rx: false,
+                manufacturer: 'GSK Consumer Healthcare',
+                ingredient: 'Paratsetamol 120 mg/5 ml (Qulupnay ta’mli)',
+                usage: '3 oylikdan 12 yoshgacha bo‘lgan bolalarda isitma va tish chiqish og‘riqlarini tushirish uchun.',
+                photo: 'https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 109,
+                name: 'Fastum Gel 2.5% 50 g',
+                category: 'Dermatologiya',
+                price: 52000,
+                rx: false,
+                manufacturer: 'Berlin-Chemie (Italiya)',
+                ingredient: 'Ketoprofen 2.5%',
+                usage: 'Bo‘g‘im, bel og‘riqlari, lat yeyish va sport jarohatlarida og‘riq va shishni kamaytirish uchun sirtqi surtiladi.',
+                photo: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 110,
+                name: 'Akvadetrim Vitamin D3 15000 XB/ml',
+                category: 'Vitaminlar',
+                price: 42000,
+                rx: false,
+                manufacturer: 'Polpharma (Polsha)',
+                ingredient: 'Xolekalsiferol (Suvda eruvchi D3)',
+                usage: 'Bolalar va kattalarda D3 vitamini yetishmovchiligini to‘ldirish va suyaklarni mustahkamlash uchun.',
+                photo: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 111,
+                name: 'Konkor 5 mg №30',
+                category: 'Yurak-qon tomir',
+                price: 64000,
+                rx: true,
+                manufacturer: 'Merck (Germaniya)',
+                ingredient: 'Bisoprolol fumarat 5 mg',
+                usage: 'Arterial gipertoniya va yurak urishi tezlashishini (taxikardiya) nazorat qilish uchun kardiolog tavsiyasi bilan.',
+                photo: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 112,
+                name: 'Bepanten Maz 5% 30 g',
+                category: 'Dermatologiya',
+                price: 68000,
+                rx: false,
+                manufacturer: 'Bayer (Germaniya)',
+                ingredient: 'Dekspantenol 50 mg/g',
+                usage: 'Teri quruqligi, chaqaloqlar terisi bichilishi, mayda kuyishlar va yaralarni tez bitirish uchun.',
+                photo: 'https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // State Management
+        let appointments = JSON.parse(localStorage.getItem('medlife_appointments')) || [];
+        let cart = JSON.parse(localStorage.getItem('medlife_pharmacy_cart')) || [];
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDepartments();
+            populateDepartmentDropdowns();
+            renderDoctorFilterPills();
+            renderDoctors(doctorsData);
+            setMinBookingDate();
+            updateAppointmentsUI();
+
+            // Pharmacy initialization
+            renderPharmacyCategoryPills();
+            renderMedicines(medicinesData);
+            updateCartUI();
+
+            // Check URL hash if user came directly to #dorixona
+            if (window.location.hash === '#dorixona') {
+                switchToPharmacy();
+            }
+        });
+
+        // Toast Helper
+        function showToast(msg, bgClass = 'bg-primary') {
+            const toastEl = document.getElementById('liveToast');
+            toastEl.className = `toast align-items-center text-white border-0 rounded-3 shadow ${bgClass}`;
+            document.getElementById('toastMessage').textContent = msg;
+            const toast = new bootstrap.Toast(toastEl, { delay: 3200 });
+            toast.show();
+        }
+
+        // Render 12 Medical Departments
+        function renderDepartments() {
+            const grid = document.getElementById('departmentsGrid');
+            grid.innerHTML = departmentsData.map(dept => `
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="dept-card" onclick="selectDepartmentAndScroll('${dept.id}')">
+                        <div class="dept-icon-box">
+                            <i class="bi ${dept.icon}"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">${dept.name}</h5>
+                        <p class="text-secondary small mb-3" style="line-height: 1.6;">${dept.desc}</p>
+                        <span class="text-primary fw-semibold small">
+                            Shifokorlarni ko‘rish <i class="bi bi-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectDepartmentAndScroll(deptId) {
+            filterDoctorsByDept(deptId);
+            document.getElementById('shifokorlar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Populate Dropdowns (Filter & Booking Form)
+        function populateDepartmentDropdowns() {
+            const filterSelect = document.getElementById('doctorDeptSelect');
+            const bookingDeptSelect = document.getElementById('bookingDepartment');
+            const bookingDocSelect = document.getElementById('bookingDoctor');
+
+            departmentsData.forEach(dept => {
+                filterSelect.innerHTML += `<option value="${dept.id}">${dept.name}</option>`;
+                bookingDeptSelect.innerHTML += `<option value="${dept.id}">${dept.name}</option>`;
+            });
+
+            doctorsData.forEach(doc => {
+                bookingDocSelect.innerHTML += `<option value="${doc.name}" data-dept="${doc.specialty}">${doc.name} (${doc.specialty})</option>`;
+            });
+
+            // Filter doctors in booking form when department changes
+            bookingDeptSelect.addEventListener('change', function() {
+                const selectedDept = this.value;
+                bookingDocSelect.innerHTML = '<option value="">Shifokorni tanlang...</option>';
+                const filtered = selectedDept ? doctorsData.filter(d => d.specialty === selectedDept) : doctorsData;
+                filtered.forEach(doc => {
+                    bookingDocSelect.innerHTML += `<option value="${doc.name}">${doc.name} — ${doc.title}</option>`;
+                });
+            });
+        }
+
+        // Render Quick Filter Pills for Doctors
+        function renderDoctorFilterPills() {
+            const container = document.getElementById('doctorFilterPills');
+            let html = `<button class="filter-pill-btn active" onclick="filterDoctorsByDept('all', this)">Barchasi (${doctorsData.length})</button>`;
+            departmentsData.forEach(dept => {
+                html += `<button class="filter-pill-btn" onclick="filterDoctorsByDept('${dept.id}', this)">${dept.id}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // Render Doctors Cards
+        function renderDoctors(list) {
+            const grid = document.getElementById('doctorsGrid');
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-search display-4 text-muted"></i>
+                        <h5 class="mt-3 text-secondary">So‘rovingiz bo‘yicha shifokor topilmadi</h5>
+                        <button class="btn btn-primary mt-2 rounded-pill" onclick="resetDoctorFilters()">Barcha shifokorlarni ko‘rsatish</button>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(doc => `
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="doctor-card">
+                        <div class="doctor-img-box">
+                            <img src="${doc.photo}" alt="${doc.name}"
+                                 onerror="this.src='https://placehold.co/500x550/e7f3ff/0a58ca?text=${encodeURIComponent(doc.name)}'">
+                            <span class="exp-badge"><i class="bi bi-briefcase me-1"></i>${doc.experience}</span>
+                        </div>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div>
+                                <span class="specialty-pill">${doc.specialty}</span>
+                                <h5 class="fw-bold mb-1">${doc.name}</h5>
+                                <p class="text-muted small mb-2">${doc.title}</p>
+                                <p class="small text-secondary mb-3"><i class="bi bi-clock text-primary me-1"></i> ${doc.hours}</p>
+                            </div>
+                            <div class="mt-auto d-grid gap-2">
+                                <button class="btn btn-outline-primary btn-sm rounded-3 fw-semibold py-2" onclick="openDoctorModal(${doc.id})">
+                                    <i class="bi bi-person-lines-fill me-1"></i> Batafsil ma’lumot
+                                </button>
+                                <button class="btn btn-medical btn-sm py-2" onclick="bookWithDoctor('${doc.specialty}', '${doc.name}')">
+                                    <i class="bi bi-calendar-plus me-1"></i> Qabulga yozilish
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter & Search Doctors
+        function filterDoctorsByDept(deptId, btnElement = null) {
+            document.getElementById('doctorDeptSelect').value = deptId;
+            document.querySelectorAll('.filter-pill-btn').forEach(b => b.classList.remove('active'));
+            if (btnElement) {
+                btnElement.classList.add('active');
+            } else {
+                const matchingBtn = Array.from(document.querySelectorAll('.filter-pill-btn')).find(b => b.textContent.includes(deptId === 'all' ? 'Barchasi' : deptId));
+                if (matchingBtn) matchingBtn.classList.add('active');
+            }
+            applyDoctorFilters();
+        }
+
+        function applyDoctorFilters() {
+            const query = document.getElementById('doctorSearchInput').value.toLowerCase().trim();
+            const dept = document.getElementById('doctorDeptSelect').value;
+
+            const filtered = doctorsData.filter(doc => {
+                const matchesDept = dept === 'all' || doc.specialty === dept;
+                const matchesQuery = doc.name.toLowerCase().includes(query) ||
+                                     doc.specialty.toLowerCase().includes(query) ||
+                                     doc.title.toLowerCase().includes(query);
+                return matchesDept && matchesQuery;
+            });
+            renderDoctors(filtered);
+        }
+
+        function resetDoctorFilters() {
+            document.getElementById('doctorSearchInput').value = '';
+            filterDoctorsByDept('all');
+        }
+
+        document.getElementById('doctorSearchInput').addEventListener('input', applyDoctorFilters);
+        document.getElementById('doctorDeptSelect').addEventListener('change', function() {
+            filterDoctorsByDept(this.value);
+        });
+        document.getElementById('resetDoctorFilter').addEventListener('click', resetDoctorFilters);
+
+        // Open Individual Doctor Profile Modal
+        function openDoctorModal(doctorId) {
+            const doc = doctorsData.find(d => d.id === doctorId);
+            if (!doc) return;
+
+            document.getElementById('doctorDetailBody').innerHTML = `
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-5">
+                        <img src="${doc.photo}" class="img-fluid rounded-4 shadow-sm w-100" style="height:310px;object-fit:cover;object-position:top;"
+                             alt="${doc.name}"
+                             onerror="this.src='https://placehold.co/500x550/e7f3ff/0a58ca?text=${encodeURIComponent(doc.name)}'">
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-2 fw-bold">${doc.specialty}</span>
+                        <h3 class="fw-bold mb-1">${doc.name}</h3>
+                        <p class="text-primary fw-semibold mb-3">${doc.title}</p>
+                        
+                        <div class="d-flex flex-wrap gap-3 mb-3 small">
+                            <span class="bg-light px-3 py-2 rounded-3"><i class="bi bi-briefcase-fill text-primary me-1"></i> ${doc.experience}</span>
+                            <span class="bg-light px-3 py-2 rounded-3"><i class="bi bi-star-fill text-warning me-1"></i> ${doc.rating}</span>
+                        </div>
+
+                        <p class="small text-secondary mb-2"><strong><i class="bi bi-mortarboard-fill text-primary me-1"></i> Ma’lumoti:</strong> ${doc.education}</p>
+                        <p class="small text-secondary mb-2"><strong><i class="bi bi-clock-fill text-primary me-1"></i> Ish vaqti:</strong> ${doc.hours}</p>
+                        <p class="small text-dark mt-3" style="line-height: 1.65;">${doc.bio}</p>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn btn-medical flex-grow-1" data-bs-dismiss="modal" onclick="bookWithDoctor('${doc.specialty}', '${doc.name}')">
+                                <i class="bi bi-calendar2-check me-1"></i> Qabulga yozilish
+                            </button>
+                            <a href="tel:+998712000000" class="btn btn-outline-primary rounded-3 px-3">
+                                <i class="bi bi-telephone-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('doctorDetailModal')).show();
+        }
+
+        // Preselect Doctor & Department and Scroll to Booking Form
+        function bookWithDoctor(dept, docName) {
+            const deptSelect = document.getElementById('bookingDepartment');
+            const docSelect = document.getElementById('bookingDoctor');
+            deptSelect.value = dept;
+            deptSelect.dispatchEvent(new Event('change'));
+            docSelect.value = docName;
+            document.getElementById('qabulga-yozilish').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function preselectDepartment(dept) {
+            const deptSelect = document.getElementById('bookingDepartment');
+            deptSelect.value = dept;
+            deptSelect.dispatchEvent(new Event('change'));
+        }
+
+        // Set Minimum Date to Today
+        function setMinBookingDate() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('bookingDate');
+            dateInput.min = today;
+            dateInput.value = today;
+        }
+
+        // Handle Appointment Form Submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const booking = {
+                id: 'ML-' + Math.floor(100000 + Math.random() * 900000),
+                patientName: document.getElementById('patientName').value.trim(),
+                patientPhone: document.getElementById('patientPhone').value.trim(),
+                department: document.getElementById('bookingDepartment').value,
+                doctor: document.getElementById('bookingDoctor').value,
+                date: document.getElementById('bookingDate').value,
+                time: document.getElementById('bookingTime').value
+            };
+
+            appointments.unshift(booking);
+            localStorage.setItem('medlife_appointments', JSON.stringify(appointments));
+            updateAppointmentsUI();
+
+            document.getElementById('bookingReceiptDetails').innerHTML = `
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Talon raqami:</span>
+                    <span class="fw-bold text-primary">${booking.id}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Bemor:</span>
+                    <span class="fw-bold">${booking.patientName}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Yo‘nalish:</span>
+                    <span class="fw-bold">${booking.department}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Shifokor:</span>
+                    <span class="fw-bold">${booking.doctor}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Sana va vaqt:</span>
+                    <span class="fw-bold text-success">${booking.date} | ${booking.time}</span>
+                </div>
+            `;
+
+            this.reset();
+            setMinBookingDate();
+            new bootstrap.Modal(document.getElementById('bookingSuccessModal')).show();
+        });
+
+        // Update My Appointments Modal & Badge
+        function updateAppointmentsUI() {
+            document.getElementById('navBookingCount').textContent = appointments.length;
+            const listContainer = document.getElementById('myAppointmentsList');
+
+            if (appointments.length === 0) {
+                listContainer.innerHTML = `<p class="text-center text-muted py-4 mb-0">Sizda hali faol qabul navbatlari mavjud emas.</p>`;
+                return;
+            }
+
+            listContainer.innerHTML = appointments.map((app, index) => `
+                <div class="border rounded-4 p-3 mb-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <span class="badge bg-primary mb-1">${app.id}</span>
+                        <h6 class="fw-bold mb-1">${app.doctor} (${app.department})</h6>
+                        <small class="text-muted d-block">Bemor: ${app.patientName} • Tel: ${app.patientPhone}</small>
+                        <small class="text-success fw-semibold"><i class="bi bi-calendar-event me-1"></i> ${app.date} soat ${app.time}</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="cancelAppointment(${index})">
+                        Bekor qilish
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function cancelAppointment(index) {
+            appointments.splice(index, 1);
+            localStorage.setItem('medlife_appointments', JSON.stringify(appointments));
+            updateAppointmentsUI();
+            showToast('Qabul navbati bekor qilindi', 'bg-danger');
+        }
+
+        // Contact Form Submit
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Xabaringiz qabul qilindi! Operatorimiz tez orada bog‘lanadi.', 'bg-success');
+            this.reset();
+        });
+
+        // =====================================================================
+        // DORIXONA PORTALIGA O'TISH VA DORIXONA LOGIKASI
+        // =====================================================================
+        function switchToPharmacy(e) {
+            if (e) e.preventDefault();
+            document.getElementById('hospital-portal').style.display = 'none';
+            document.getElementById('pharmacy-portal').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.replaceState(null, '', '#dorixona');
+        }
+
+        function switchToHospital() {
+            document.getElementById('pharmacy-portal').style.display = 'none';
+            document.getElementById('hospital-portal').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.replaceState(null, '', '#bosh-sahifa');
+        }
+
+        function renderPharmacyCategoryPills() {
+            const categories = ['all', 'Og‘riq qoldiruvchi', 'Yurak-qon tomir', 'Antibiotiklar', 'Vitaminlar', 'LOR va Ko‘z', 'Nevrologiya', 'Bolalar uchun', 'Dermatologiya'];
+            const container = document.getElementById('pharmacyCategoryPills');
+            container.innerHTML = categories.map(cat => `
+                <button class="btn btn-sm ${cat === 'all' ? 'btn-success' : 'btn-outline-success'} rounded-pill px-3 fw-semibold pharm-cat-btn"
+                        onclick="filterMedicinesByCategory('${cat}', this)">
+                    ${cat === 'all' ? 'Barcha dorilar' : cat}
+                </button>
+            `).join('');
+        }
+
+        function filterMedicinesByCategory(category, btn = null) {
+            document.getElementById('medicineCategorySelect').value = category;
+            document.querySelectorAll('.pharm-cat-btn').forEach(b => {
+                b.classList.remove('btn-success');
+                b.classList.add('btn-outline-success');
+            });
+            if (btn) {
+                btn.classList.remove('btn-outline-success');
+                btn.classList.add('btn-success');
+            }
+            applyMedicineFilters();
+        }
+
+        function applyMedicineFilters() {
+            const query = document.getElementById('medicineSearchInput').value.toLowerCase().trim();
+            const cat = document.getElementById('medicineCategorySelect').value;
+
+            const filtered = medicinesData.filter(med => {
+                const matchCat = cat === 'all' || med.category === cat;
+                const matchQuery = med.name.toLowerCase().includes(query) ||
+                                   med.ingredient.toLowerCase().includes(query) ||
+                                   med.usage.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            renderMedicines(filtered);
+        }
+
+        document.getElementById('medicineSearchInput').addEventListener('input', applyMedicineFilters);
+        document.getElementById('medicineCategorySelect').addEventListener('change', function() {
+            filterMedicinesByCategory(this.value);
+        });
+
+        function renderMedicines(list) {
+            document.getElementById('medicineCountLabel').textContent = list.length;
+            const grid = document.getElementById('medicinesGrid');
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center py-5"><h5 class="text-muted">Qidiruv bo‘yicha dori vositasi topilmadi.</h5></div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(med => `
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="medicine-card">
+                        <div class="medicine-img-wrap">
+                            <img src="${med.photo}" alt="${med.name}"
+                                 onerror="this.src='https://placehold.co/500x400/e6fcf5/064e3b?text=${encodeURIComponent(med.name)}'">
+                            <span class="rx-badge ${med.rx ? 'bg-warning text-dark' : 'bg-success text-white'}">
+                                ${med.rx ? 'Retsept bilan' : 'Retseptsiz'}
+                            </span>
+                        </div>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <small class="text-success fw-bold mb-1">${med.category}</small>
+                            <h6 class="fw-bold mb-1">${med.name}</h6>
+                            <small class="text-muted mb-2">${med.manufacturer}</small>
+                            <p class="small text-secondary mb-3 flex-grow-1">${med.usage.substring(0, 75)}...</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="fw-extrabold text-success fs-5">${med.price.toLocaleString()} so‘m</span>
+                                <div class="d-flex gap-1">
+                                    <button class="btn btn-sm btn-outline-success rounded-3" onclick="openMedicineModal(${med.id})" title="Qo‘llanma">
+                                        <i class="bi bi-info-circle"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-success rounded-3 px-3 fw-semibold" onclick="addToCart(${med.id})">
+                                        <i class="bi bi-cart-plus me-1"></i> Savatga
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openMedicineModal(medId) {
+            const med = medicinesData.find(m => m.id === medId);
+            if (!med) return;
+
+            document.getElementById('medicineDetailBody').innerHTML = `
+                <img src="${med.photo}" class="img-fluid rounded-4 mb-3 w-100" style="height:220px;object-fit:cover;"
+                     onerror="this.src='https://placehold.co/500x300/e6fcf5/064e3b?text=${encodeURIComponent(med.name)}'">
+                <span class="badge bg-success-subtle text-success mb-2">${med.category}</span>
+                <h4 class="fw-bold">${med.name}</h4>
+                <p class="small text-muted mb-2"><strong>Ishlab chiqaruvchi:</strong> ${med.manufacturer}</p>
+                <p class="small text-muted mb-2"><strong>Ta’sir etuvchi modda:</strong> ${med.ingredient}</p>
+                <p class="small text-dark p-3 rounded-3 bg-light"><strong>Qo‘llanilishi:</strong> ${med.usage}</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fw-bold fs-4 text-success">${med.price.toLocaleString()} so‘m</span>
+                    <button class="btn btn-success px-4 rounded-3 fw-bold" data-bs-dismiss="modal" onclick="addToCart(${med.id})">
+                        <i class="bi bi-cart-plus me-1"></i> Savatchaga qo‘shish
+                    </button>
+                </div>
+            `;
+            new bootstrap.Modal(document.getElementById('medicineDetailModal')).show();
+        }
+
+        // Cart Functions
+        function addToCart(medId) {
+            const med = medicinesData.find(m => m.id === medId);
+            const existing = cart.find(item => item.id === medId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...med, qty: 1 });
+            }
+            saveAndRenderCart();
+            showToast(`"${med.name}" savatchaga qo‘shildi!`, 'bg-success');
+        }
+
+        function updateCartQty(medId, delta) {
+            const item = cart.find(i => i.id === medId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== medId);
+            }
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            localStorage.setItem('medlife_pharmacy_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('cartBadgeCount').textContent = totalCount;
+            document.getElementById('cartTotalSum').textContent = totalSum.toLocaleString() + ' so‘m';
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center text-muted py-5"><i class="bi bi-cart-x display-4"></i><p class="mt-2">Savatchangiz bo‘sh</p></div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="d-flex justify-content-between align-items-center border-bottom py-3 gap-2">
+                    <div>
+                        <h6 class="fw-bold mb-1 small">${item.name}</h6>
+                        <small class="text-success fw-semibold">${(item.price * item.qty).toLocaleString()} so‘m</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="updateCartQty(${item.id}, -1)">-</button>
+                        <span class="fw-bold">${item.qty}</span>
+                        <button class="btn btn-sm btn-outline-success" onclick="updateCartQty(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('pharmacyOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('Savatchaga kamida bitta dori qo‘shing!', 'bg-warning text-dark');
+                return;
+            }
+            cart = [];
+            saveAndRenderCart();
+            this.reset();
+            const offcanvasEl = document.getElementById('cartOffcanvas');
+            const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+            if (offcanvas) offcanvas.hide();
+            showToast('Buyurtmangiz qabul qilindi! Kuryer 45 daqiqada yetkazib beradi.', 'bg-success');
+        });
+    </script>
+</body>
+</html>
